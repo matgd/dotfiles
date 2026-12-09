@@ -1,0 +1,92 @@
+// Place your key bindings in this file to override the defaults
+[
+    // Focus panes
+    { "key": "alt+h", "command": "workbench.action.focusSideBar" },
+    { "key": "alt+l", "command": "workbench.action.focusAuxiliaryBar" },
+    { "key": "alt+k", "command": "workbench.action.focusActiveEditorGroup" },
+    { "key": "alt+j", "command": "workbench.action.terminal.focus" },
+
+    // Hide panes
+    { "key": "alt+shift+h", "command": "workbench.action.closeSidebar" },
+    { "key": "alt+shift+l", "command": "workbench.action.closeAuxiliaryBar" },
+    { "key": "alt+shift+j", "command": "workbench.action.closePanel" },
+    { "key": "alt+shift+k", "command": "workbench.action.toggleZenMode" },
+
+    { "key": "ctrl+shift+t", "command": "workbench.action.terminal.toggleTerminal" },
+    { "key": "ctrl+shift+b", "command": "workbench.files.action.focusFilesExplorer" },
+    { "key": "ctrl+shift+e", "command": "workbench.action.focusActiveEditorGroup" },
+    { "key": "ctrl+shift+o", "command": "outline.focus" },
+    { "key": "ctrl+k ctrl+w", "command": "-workbench.action.closeAllEditors" },
+    { "key": "ctrl+w a", "command": "workbench.action.closeEditorsInGroup" },
+    { "key": "ctrl+k w", "command": "-workbench.action.closeEditorsInGroup" },
+    { "key": "ctrl+w ctrl+o", "command": "workbench.action.closeOtherEditors" },
+    { "key": "ctrl+shift+c", "command": "editor.action.clipboardCopyAction" },
+    { "key": "ctrl+c", "command": "-editor.action.clipboardCopyAction" },
+    { "key": "alt+o", "command": "editor.action.smartSelect.expand" },
+    { "key": "alt+i", "command": "editor.action.smartSelect.shrink" },
+    {
+        "key": "capslock",
+        "command": "extension.vim_escape",
+        "when": "editorTextFocus && vim.active && !inDebugRepl"
+    },
+    {
+        "key": "ctrl+n",
+        "command": "explorer.newFile",
+        "when": "explorerViewletFocus"
+    },
+    {
+        "key": "ctrl+shift+d",
+        "command": "deleteFile",
+        "when": "explorerViewletVisible && filesExplorerFocus && !explorerResourceReadonly"
+    },
+    {
+        "key": "shift+k",
+        "command": "editor.action.showDefinitionPreviewHover",
+        "when": "editorTextFocus && vim.active && !inDebugRepl && vim.mode == 'Normal'"
+    },
+    {
+        "key": "shift+enter",
+        "command": "-python.execSelectionInTerminal",
+        "when": "editorTextFocus && !findInputFocussed && !jupyter.ownsSelection && !notebookEditorFocused && !replaceInputFocussed && editorLangId == 'python'"
+    },
+    {
+        "key": "ctrl+j",
+        "command": "jumpToNextSnippetPlaceholder",
+        "when": "editorTextFocus && hasNextTabstop && inSnippetMode"
+    },
+    {
+        "key": "tab",
+        "command": "-jumpToNextSnippetPlaceholder",
+        "when": "editorTextFocus && hasNextTabstop && inSnippetMode"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "jumpToPrevSnippetPlaceholder",
+        "when": "editorTextFocus && hasPrevTabstop && inSnippetMode"
+    },
+    {
+        "key": "shift+tab",
+        "command": "-jumpToPrevSnippetPlaceholder",
+        "when": "editorTextFocus && hasPrevTabstop && inSnippetMode"
+    },
+    {
+        "key": "ctrl+shift+v",
+        "command": "-markdown.showPreview",
+        "when": "!notebookEditorFocused && editorLangId == 'markdown'"
+    },
+    {
+        "key": "ctrl+shift+c",
+        "command": "-workbench.action.terminal.openNativeConsole",
+        "when": "!terminalFocus"
+    },
+    {
+        "key": "shift+enter",
+        "command": "-python.execInREPL",
+        "when": "config.python.REPL.sendToNativeREPL && editorTextFocus && !isCompositeNotebook && !jupyter.ownsSelection && !notebookEditorFocused && editorLangId == 'python'"
+    },
+    {
+        "key": "shift+enter",
+        "command": "-python.execSelectionInTerminal",
+        "when": "editorTextFocus && !findInputFocussed && !isCompositeNotebook && !jupyter.ownsSelection && !notebookEditorFocused && !replaceInputFocussed && editorLangId == 'python'"
+    },
+]

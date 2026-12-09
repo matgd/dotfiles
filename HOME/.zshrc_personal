@@ -1,0 +1,44 @@
+HISTFILE=~/.zsh_history
+HISTSIZE=999999999
+SAVEHIST=$HISTSIZE
+
+export MODE_INDICATOR="%F{yellow}+%f"
+export EDITOR="vim"  # in case 'nvim' is not present
+
+alias gs='git status'
+alias gp='git push'
+alias gpl='git pull'
+alias gc='git commit'
+alias gd='git diff'
+
+alias lg='lazygit'
+
+alias v='nvim'
+
+alias exa='eza'  # exa is deprecated in favor of eza
+
+alias ls='exa -gaF --group-directories-first --icons -snew'
+alias ll='exa -lgaF --group-directories-first --icons -snew'
+alias l='exa -lgaF --group-directories-first --icons -snew'
+
+# alias ll='ls -lahFtr'
+
+function avenv {
+  if [[ $# == 0 ]]; then
+    FOUND=$(find -L . -maxdepth 3 -path '*/bin/activate' | head -n 1)  # -L follows symlinks
+    if [[ ! -z "${FOUND}" ]]; then
+      source "${FOUND}"
+    fi
+  else
+    source "${1}/bin/activate"
+  fi
+}
+
+# yazi wrapper
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+	rm -f -- "$tmp"
+}

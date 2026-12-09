@@ -1,0 +1,126 @@
+{
+  "keyboard.dispatch": "keyCode", // for caps-lock binded as esc in OS
+  "vim.ignorecase": true,
+  "vim.leader": "<space>",
+  "vim.normalModeKeyBindingsNonRecursive": [
+    // splits (LazyVim window navigation)
+    { "before": ["<C-h>"], "commands": ["workbench.action.focusLeftEditorGroup"] },
+    { "before": ["<C-j>"], "commands": ["workbench.action.focusBelowEditorGroup"] },
+    { "before": ["<C-k>"], "commands": ["workbench.action.focusAboveEditorGroup"] },
+    { "before": ["<C-l>"], "commands": ["workbench.action.focusRightEditorGroup"] },
+
+    // buffers
+    { "before": ["<S-h>"], "commands": [":bprevious"] },
+    { "before": ["<S-l>"], "commands": [":bnext"] },
+    { "before": ["[", "b"], "commands": [":bprevious"] },
+    { "before": ["]", "b"], "commands": [":bnext"] },
+    { "before": ["<leader>", "b", "b"], "commands": ["workbench.action.showAllEditorsByMostRecentlyUsed"] },
+    { "before": ["<leader>", "b", "d"], "commands": ["workbench.action.closeActiveEditor"] },
+    { "before": ["<leader>", "b", "o"], "commands": ["workbench.action.closeOtherEditors"] },
+
+    // files
+    { "before": ["<C-b>"], "commands": ["workbench.explorer.fileView.focus"] },
+    { "before": ["<leader>", "<space>"], "commands": ["workbench.action.quickOpen"] },
+    { "before": ["<leader>", "f", "f"], "commands": ["workbench.action.quickOpen"] },
+    { "before": ["<leader>", "f", "r"], "commands": ["workbench.action.openRecent"] },
+    { "before": ["<leader>", "f", "e"], "commands": ["workbench.explorer.fileView.focus"] },
+    { "before": ["<leader>", "n", "f"], "commands": ["workbench.files.action.showActiveFileInExplorer"] },
+
+    // search / grep
+    { "before": ["<leader>", "/"], "commands": ["workbench.action.findInFiles"] },
+    { "before": ["<leader>", "s", "g"], "commands": ["workbench.action.findInFiles"] },
+    { "before": ["<leader>", "s", "k"], "commands": ["workbench.action.openGlobalKeybindings"] },
+    { "before": ["<leader>", "s", "c"], "commands": ["workbench.action.showCommands"] },
+    { "before": ["<leader>", "s", "s"], "commands": ["workbench.action.gotoSymbol"] },
+    { "before": ["<leader>", "s", "S"], "commands": ["workbench.action.showAllSymbols"] },
+
+    // code
+    { "before": ["<leader>", "c", "a"], "commands": ["editor.action.quickFix"] },
+    { "before": ["<leader>", "c", "r"], "commands": ["editor.action.rename"] },
+    { "before": ["<leader>", "c", "f"], "commands": ["editor.action.formatDocument"] },
+    { "before": ["[", "d"], "commands": ["editor.action.marker.prev"] },
+    { "before": ["]", "d"], "commands": ["editor.action.marker.next"] },
+
+    // git / lsp navigation
+    { "before": ["g", "r"], "commands": ["editor.action.goToReferences"] },
+    { "before": ["<leader>", "g", "d"], "commands": ["editor.action.revealDefinition"] },
+    { "before": ["<leader>", "g", "r"], "commands": ["editor.action.goToReferences"] },
+    { "before": ["<leader>", "g", "g"], "commands": ["workbench.view.scm"] },
+
+    // ui toggles
+    { "before": ["<leader>", "u", "z"], "commands": ["workbench.action.toggleZenMode"] },
+    { "before": ["<leader>", "u", "w"], "commands": ["editor.action.toggleWordWrap"] },
+
+    // quit
+    // { "before": ["<leader>", "q", "q"], "commands": ["workbench.action.closeWindow"] },
+    { "before": ["<leader>", "q", "d"], "commands": ["workbench.action.closeAllEditors"] },
+
+    // comment (LazyVim gc)
+    { "before": ["g", "c", "c"], "commands": ["editor.action.commentLine"] },
+
+    // tests / misc
+    { "before": ["<leader>", "t", "r"], "commands": ["testing.runAtCursor"] },
+    { "before": ["<leader>", "t", "h"], "commands": ["workbench.action.selectTheme"] },
+
+    { "before": ["<leader>", "z", "a"], "commands": ["editor.fold"] },
+    { "before": ["<leader>", "z", "o"], "commands": ["editor.unfold"] },
+
+    { "before": ["g", "w"], "commands": ["leap.find"] }
+  ],
+  "vim.visualModeKeyBindingsNonRecursive": [
+    { "before": ["g", "c"], "commands": ["editor.action.commentLine"] },
+    { "before": ["<leader>", "/"], "commands": ["workbench.action.findInFiles"] }
+  ],
+  "editor.acceptSuggestionOnEnter": "on",
+  "editor.mouseWheelZoom": true,
+  "editor.renderWhitespace": "trailing",
+  "git.blame.editorDecoration.enabled": true,
+  "outline.showVariables": true,
+  "telemetry.telemetryLevel": "off",
+  "workbench.tree.indent": 16,
+  "workbench.colorCustomizations": {
+    "diffEditor.removedTextBackground": "#ff000055",
+    "diffEditor.insertedTextBackground": "#6666ff55",
+    "git.blame.editorDecorationForeground": "#666666",
+    "[Monokai]": {
+      "activityBar.activeBackground": "#0f0f0f",
+      "activityBar.activeBorder": "#0f0f0f",
+      "activityBar.background": "#0f0f0f",
+      "activityBar.border": "#000000",
+      "activityBar.foreground": "#dddddd",
+      "activityBar.inactiveForeground": "#888888",
+      "editor.background": "#121212",
+      "editor.lineHighlightBackground": "#1c1c1c",
+      "editor.lineHighlightBorder": "#242424",
+      "sideBar.background": "#161616",
+      "sideBar.border": "#000000",
+      "sideBar.dropBackground": "#262626",
+      "sideBar.foreground": "#dddddd",
+      "sideBarSectionHeader.background": "#262626",
+      "sideBarSectionHeader.border": "#262626",
+      "sideBarSectionHeader.foreground": "#dddddd",
+      "sideBarTitle.foreground": "#dddddd",
+      "statusBar.background": "#161616",
+      "statusBar.border": "#000000",
+      "statusBar.debuggingBackground": "#007acc",
+      "statusBar.debuggingBorder": "#000000",
+      "statusBar.debuggingForeground": "#dddddd",
+      "statusBar.foreground": "#dddddd",
+      "statusBar.noFolderBackground": "#000000",
+      "statusBar.noFolderBorder": "#000000",
+      "statusBar.noFolderForeground": "#dddddd",
+      "statusBarItem.activeBackground": "#ffffff16",
+      "statusBarItem.hoverBackground": "#ffffff20",
+      "statusBarItem.prominentBackground": "#363636",
+      "statusBarItem.prominentHoverBackground": "#ffffff40"
+    },
+    "[Default Dark Modern]": {
+      "editor.background": "#121212",
+    },
+    "[Default Dark+]": {
+      "editor.background": "#121212",
+    }
+  },
+  "workbench.colorTheme": "Monokai",
+  "workbench.activityBar.location": "bottom",
+}

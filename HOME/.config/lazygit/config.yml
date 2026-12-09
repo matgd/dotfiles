@@ -1,0 +1,13 @@
+git:
+  diffRenderers:
+    - colorArg: always
+      # pager: delta --dark --paging=never -s  # -s -> side by side
+      command: delta --dark --paging=never
+# Disable: "Press enter to return to lazygit" message
+promptToReturnFromSubprocess: false
+gui:
+  # Options: 'rounded' (default) | 'single' | 'double' | 'hidden'
+  # border: 'single'
+  showNumstatInFilesView: true
+  sidePanelWidth: 0.2 # default 0.333
+  scrollHeight: 10
