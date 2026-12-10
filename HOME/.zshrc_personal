@@ -1,27 +1,64 @@
+# --- Options & history ---
+
+setopt autocd extended_glob hist_ignore_dups hist_ignore_space hist_reduce_blanks share_history
 HISTFILE=~/.zsh_history
 HISTSIZE=999999999
 SAVEHIST=$HISTSIZE
 
 export MODE_INDICATOR="%F{yellow}+%f"
-export EDITOR="vim"  # in case 'nvim' is not present
+
+# EDITOR: prefer nvim, fall back to vim
+if (( $+commands[nvim] )); then
+  export EDITOR="nvim"
+elif (( $+commands[vim] )); then
+  export EDITOR="vim"
+fi
+
+# --- Completion ---
+
+autoload -Uz compinit && compinit
+
+# --- Aliases ---
 
 alias gs='git status'
 alias gp='git push'
 alias gpl='git pull'
 alias gc='git commit'
 alias gd='git diff'
+alias gf='git fetch'
 
-alias lg='lazygit'
+# ls/ll/la: dirs first, colored, '/' suffix on directories.
+# Prefer eza if installed (all three everywhere); else best flags per platform —
+# BSD ls (macOS) has no dirs-first flag, so there only color (-G) and '/' (-p).
+if (( $+commands[eza] )); then
+  alias exa='eza'  # exa is deprecated in favor of eza
+  alias ls='eza -gaF --group-directories-first --icons -snew'
+  alias l='eza -lgaF --group-directories-first --icons -snew'
+  alias ll='eza -lgaF --group-directories-first --icons -snew'
+  alias la='ll'   # ll already lists hidden files
+elif [[ $OSTYPE == darwin* ]]; then
+  alias ls='ls -Gp'
+  alias l='ll'
+  alias ll='ls -Glhp'
+  alias la='ls -Glhap'
+else
+  alias ls='ls -p --color=auto'
+  alias l='ll'
+  alias ll='ls -lh -p --color=auto --group-directories-first'
+  alias la='ls -lah -p --color=auto --group-directories-first'
+fi
 
-alias v='nvim'
+# Only define these when the target tool actually exists
+(( $+commands[lazygit] )) && alias lg='lazygit'
+if (( $+commands[nvim] )); then
+  alias v='nvim'
+elif (( $+commands[vim] )); then
+  alias v='vim'
+fi
+(( $+commands[bat] ))      && alias cat='bat --style=plain'
+(( $+commands[fnm] ))      && alias nvm='echo "use fnm instead"'
 
-alias exa='eza'  # exa is deprecated in favor of eza
-
-alias ls='exa -gaF --group-directories-first --icons -snew'
-alias ll='exa -lgaF --group-directories-first --icons -snew'
-alias l='exa -lgaF --group-directories-first --icons -snew'
-
-# alias ll='ls -lahFtr'
+# --- Functions ---
 
 function avenv {
   if [[ $# == 0 ]]; then
@@ -42,3 +79,91 @@ function y() {
 	[ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
 	rm -f -- "$tmp"
 }
+
+# --- Prompt ---
+
+autoload -Uz add-zsh-hook
+
+# Directory: bold cyan, truncated to the last 3 components (starship truncation_length=3)
+_prompt_dir_segment() {
+  local dir=${(%):-%~}
+  local -a parts=("${(@s:/:)dir}")
+  if (( ${#parts} > 3 )); then
+    dir="…/${parts[-3]}/${parts[-2]}/${parts[-1]}"
+  fi
+  REPLY="%B%F{cyan}${dir}%f%b"
+}
+
+# Git: 'on  branch [ahead:1 behind:2 +1 !2 ?3 »4 ✘5 =6]' (one git call per prompt)
+_prompt_git_segment() {
+  REPLY=''
+  local out head line x y ab p
+  local -i staged=0 modified=0 untracked=0 renamed=0 deleted=0 conflicted=0 is_conflict=0
+  local -a counts
+
+  out=$(command git status --porcelain=v1 -b 2>/dev/null) || return 0
+  [[ -n $out ]] || return 0
+
+  head=${out%%$'\n'*}
+  local branch=${head#\#\# }
+  branch=${branch%% *}   # 'main', or 'HEAD' when detached
+
+  # ahead/behind from '## main...origin/main [ahead 1, behind 2]'
+  if [[ $head == *'['* ]]; then
+    ab=${head##*\[}
+    ab=${ab%\]}
+    for p in ${(s:, :)ab}; do
+      [[ $p == 'ahead '* ]]  && counts+="ahead:${p#ahead }"
+      [[ $p == 'behind '* ]] && counts+="behind:${p#behind }"
+    done
+  fi
+
+  while IFS= read -r line; do
+    [[ $line == '##'* ]] && continue
+    x=${line:0:1} y=${line:1:1}
+    is_conflict=0
+    case "$x$y" in
+      '??') (( untracked++ )); continue ;;
+      UU|AA|DD|AU|UD|UA|DU) (( conflicted++ )); is_conflict=1 ;;
+    esac
+    if (( ! is_conflict )); then
+      [[ $x == R ]] && (( renamed++ ))
+      [[ $x == D || $y == D ]] && (( deleted++ ))
+      [[ $x != ' ' && $x != D && $x != R ]] && (( staged++ ))
+      [[ $y != ' ' && $y != D ]] && (( modified++ ))
+    fi
+  done <<< "$out"
+
+  (( conflicted )) && counts+="=${conflicted}"
+  (( staged ))     && counts+="+${staged}"
+  (( renamed ))    && counts+="»${renamed}"
+  (( deleted ))    && counts+="✘${deleted}"
+  (( modified ))   && counts+="!${modified}"
+  (( untracked ))  && counts+="?${untracked}"
+
+  REPLY="%B%F{magenta} %F{magenta}${branch}%f%b"
+  (( ${#counts} )) && REPLY+=" %B%F{yellow}[ ${(j: :)counts} ]%f%b"
+}
+
+_prompt_precmd() {
+  local -i code=$?
+
+  local dir git status_seg
+  _prompt_dir_segment; dir=$REPLY
+  _prompt_git_segment; git=$REPLY
+
+  local char=green
+  if (( code != 0 )); then
+    char=red
+    case $code in
+      130) status_seg=' %F{red}INT%f' ;;
+      143) status_seg=' %F{red}TERM%f' ;;
+      *)   status_seg=" %F{red}${code}%f" ;;
+    esac
+  fi
+
+  PROMPT="${dir}${git}${status_seg} %B%F{${char}}%%%f%b "
+  RPROMPT='%F{8}[%*]%f'   # time on the right, dimmed (starship right_format)
+}
+
+add-zsh-hook precmd _prompt_precmd
