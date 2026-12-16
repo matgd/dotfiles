@@ -2,7 +2,7 @@
 [
     // Focus panes
     { "key": "alt+h", "command": "workbench.action.focusSideBar" },
-    { "key": "alt+l", "command": "workbench.action.focusAuxiliaryBar" },
+    // { "key": "alt+l", "command": "workbench.action.focusAuxiliaryBar" },  // conflict with: ł
     { "key": "alt+k", "command": "workbench.action.focusActiveEditorGroup" },
     { "key": "alt+j", "command": "workbench.action.terminal.focus" },
 
@@ -22,7 +22,7 @@
     { "key": "ctrl+w ctrl+o", "command": "workbench.action.closeOtherEditors" },
     { "key": "ctrl+shift+c", "command": "editor.action.clipboardCopyAction" },
     { "key": "ctrl+c", "command": "-editor.action.clipboardCopyAction" },
-    { "key": "alt+o", "command": "editor.action.smartSelect.expand" },
+    // { "key": "alt+o", "command": "editor.action.smartSelect.expand" },  // conflict with: ó
     { "key": "alt+i", "command": "editor.action.smartSelect.shrink" },
     {
         "key": "capslock",
@@ -88,5 +88,9 @@
         "key": "shift+enter",
         "command": "-python.execSelectionInTerminal",
         "when": "editorTextFocus && !findInputFocussed && !isCompositeNotebook && !jupyter.ownsSelection && !notebookEditorFocused && !replaceInputFocussed && editorLangId == 'python'"
+    },
+    {
+        "key": "alt+z",
+        "command": "-editor.action.toggleWordWrap"  // conflict with: ż
     },
 ]
