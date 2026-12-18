@@ -48,15 +48,9 @@ else
   alias la='ls -lah -p --color=auto --group-directories-first'
 fi
 
-# Only define these when the target tool actually exists
-(( $+commands[lazygit] )) && alias lg='lazygit'
-if (( $+commands[nvim] )); then
-  alias v='nvim'
-elif (( $+commands[vim] )); then
-  alias v='vim'
-fi
-(( $+commands[bat] ))      && alias cat='bat --style=plain'
-(( $+commands[fnm] ))      && alias nvm='echo "use fnm instead"'
+alias lg='lazygit'
+alias v='nvim'
+alias cat='bat --style=plain'
 
 # --- Functions ---
 
@@ -107,6 +101,8 @@ _prompt_git_segment() {
   head=${out%%$'\n'*}
   local branch=${head#\#\# }
   branch=${branch%% *}   # 'main', or 'HEAD' when detached
+  branch=${branch%%...*}   # strip '...origin/branch'
+  (( ${#branch} > 20 )) && branch="${branch:0:19}…"
 
   # ahead/behind from '## main...origin/main [ahead 1, behind 2]'
   if [[ $head == *'['* ]]; then
