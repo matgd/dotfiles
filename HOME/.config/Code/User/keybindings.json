@@ -2,7 +2,7 @@
 [
     // Focus panes
     { "key": "alt+h", "command": "workbench.action.focusSideBar" },
-    // { "key": "alt+l", "command": "workbench.action.focusAuxiliaryBar" },  // conflict with: ł
+    { "key": "alt+l", "command": "workbench.action.focusAuxiliaryBar", "when": "!auxiliaryBarFocus" },  // frees ł for typing in aux bar (chat etc.)
     { "key": "alt+k", "command": "workbench.action.focusActiveEditorGroup" },
     { "key": "alt+j", "command": "workbench.action.terminal.focus" },
 
@@ -22,7 +22,7 @@
     { "key": "ctrl+w ctrl+o", "command": "workbench.action.closeOtherEditors" },
     { "key": "ctrl+shift+c", "command": "editor.action.clipboardCopyAction" },
     { "key": "ctrl+c", "command": "-editor.action.clipboardCopyAction" },
-    // { "key": "alt+o", "command": "editor.action.smartSelect.expand" },  // conflict with: ó
+    { "key": "alt+o", "command": "editor.action.smartSelect.expand", "when": "editorTextFocus && vim.active && !inDebugRepl && (vim.mode == 'Normal' || vim.mode =~ /^Visual/)" },  // frees ó for insert mode / terminal / inputs
     { "key": "alt+i", "command": "editor.action.smartSelect.shrink" },
     {
         "key": "capslock",

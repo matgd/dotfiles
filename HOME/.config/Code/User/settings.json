@@ -47,8 +47,9 @@
     { "before": ["<leader>", "g", "r"], "commands": ["editor.action.goToReferences"] },
     { "before": ["<leader>", "g", "g"], "commands": ["workbench.view.scm"] },
 
-    // ui toggles
-    { "before": ["<leader>", "u", "z"], "commands": ["workbench.action.toggleZenMode"] },
+    // ui toggles (LazyVim)
+    { "before": ["<leader>", "u", "C"], "commands": ["workbench.action.selectTheme"] },
+    { "before": ["<leader>", "z"], "commands": ["workbench.action.toggleZenMode"] },
     { "before": ["<leader>", "u", "w"], "commands": ["editor.action.toggleWordWrap"] },
 
     // quit
@@ -60,7 +61,6 @@
 
     // tests / misc
     { "before": ["<leader>", "t", "r"], "commands": ["testing.runAtCursor"] },
-    { "before": ["<leader>", "t", "h"], "commands": ["workbench.action.selectTheme"] },
 
     { "before": ["<leader>", "z", "a"], "commands": ["editor.fold"] },
     { "before": ["<leader>", "z", "o"], "commands": ["editor.unfold"] },
