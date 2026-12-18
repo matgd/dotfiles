@@ -51,6 +51,7 @@ fi
 alias lg='lazygit'
 alias v='nvim'
 alias cat='bat --style=plain'
+alias nvm='echo "use fnm instead"'
 
 # --- Functions ---
 
